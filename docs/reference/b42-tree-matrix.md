@@ -220,6 +220,10 @@ two and three times, so the `i > 2` guard never passes and no sapling can drop. 
 stage 1 are indistinguishable in drops, since both yield one log and take the
 `numPlanks == 1` branch, which drops a single `Base.TreeBranch2`.
 
+42.23.0 changed the sapling line in the log loop to `Rand.NextBool(roll / 2)`. That roll is
+only reached at stages 5 to 7, where `roll / 2` is `0`, `0` and `-1`, so it is still certain
+and the table above holds unchanged. Read from `42.23.0-RC1` on 2026-11-30.
+
 `Base.Splinters` always drops. `Base.TreeBranch2` and `Base.Twigs` each roll once per log
 in a trailing loop, so both are also guaranteed at stages 6 and 7.
 

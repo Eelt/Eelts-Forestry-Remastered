@@ -627,7 +627,9 @@ object's name plays no part.
 Everything downstream keys on the same flags: `ISRemovePlantCursor:getRemovableObject`,
 `ISRemoveBush:getBushObject` and `complete`, the cutting tool path in `CFarming_Interact.lua`,
 and `ISRemoveGrass`. The flags live on the shared `IsoSprite`, so setting one on a vanilla sprite
-would change every object in the world that uses it.
+would change every object in the world that uses it. Since 42.23 `ISRemoveGrass:complete`
+checks `isValid` again first and returns false, removing nothing, when no flagged object is
+left on the square.
 
 ## Close sneak cover is a fixed sprite list
 
@@ -685,7 +687,9 @@ z, square)` every frame. That tracks the hovered square, calls `cursor:isValid(s
 calls `cursor:tryBuild`, which calls `cursor:walkTo(x, y, z)` and then `cursor:create(x, y, z,
 north, sprite)`. Setting `skipBuildAction = true` and `noNeedHammer = true` on the cursor
 skips the carpentry action and the hammer lookup. `dragNilAfterPlace = true` makes the cursor
-close after one placement; unset, it stays up.
+close after one placement; unset, it stays up. Vanilla hooks `DoTileBuilding` onto the
+`OnDoTileBuilding_Keyboard` event and `DoTileBuildingJoyPad` onto `OnDoTileBuilding_Joypad`;
+before 42.23 those events were `OnDoTileBuilding2` and `OnDoTileBuilding3`.
 
 `ISBuildingObject:tryBuild` tests `ISBuildMenu.cheat or self:walkTo(x, y, z)`, and
 `ISBuildMenu.cheat` starts as `false or getDebug()`, so in debug mode no cursor walks through
